@@ -1,0 +1,229 @@
+{
+  "documento": "Currículo Base do Ensino Médio do Território Catarinense (CBTCem) — Caderno 2: Formação Geral Básica (SED/SC, 2021)",
+  "area": "Ciências da Natureza e suas Tecnologias",
+  "nota_tecnica": "O Caderno 2 do CBTCem/SC (2021) adota a redação homologada final da BNCC (dez/2018), com 26 habilidades (EM13CNT101–107, EM13CNT201–209 e EM13CNT301–310), além da macroárea temática estadual 'Educação Inclusiva' nos TCTs.",
+  "competencias_gerais": [
+    {
+      "numero": 1,
+      "titulo": "Conhecimento",
+      "descricao": "Valorizar e utilizar os conhecimentos historicamente construídos sobre o mundo físico, social, cultural e digital para entender e explicar a realidade, continuar aprendendo e colaborar para a construção de uma sociedade justa, democrática e inclusiva."
+    },
+    {
+      "numero": 2,
+      "titulo": "Pensamento científico, crítico e criativo",
+      "descricao": "Exercitar a curiosidade intelectual e recorrer à abordagem própria das ciências, incluindo a investigação, a reflexão, a análise crítica, a imaginação e a criatividade, para investigar causas, elaborar e testar hipóteses, formular e resolver problemas e criar soluções (inclusive tecnológicas) com base nos conhecimentos das diferentes áreas."
+    },
+    {
+      "numero": 3,
+      "titulo": "Repertório cultural",
+      "descricao": "Valorizar e fruir as diversas manifestações artísticas e culturais, das locais às mundiais, e também participar de práticas diversificadas da produção artístico-cultural."
+    },
+    {
+      "numero": 4,
+      "titulo": "Comunicação",
+      "descricao": "Utilizar diferentes linguagens – verbal (oral ou visual-motora, como Libras, e escrita), corporal, visual, sonora e digital –, bem como conhecimentos das linguagens artística, matemática e científica, para se expressar e partilhar informações, experiências, ideias e sentimentos em diferentes contextos e produzir sentidos que levem ao entendimento mútuo."
+    },
+    {
+      "numero": 5,
+      "titulo": "Cultura digital",
+      "descricao": "Compreender, utilizar e criar tecnologias digitais de informação e comunicação de forma crítica, significativa, reflexiva e ética nas diversas práticas sociais (incluindo as escolares) para se comunicar, acessar e disseminar informações, produzir conhecimentos, resolver problemas e exercer protagonismo e autoria na vida pessoal e coletiva."
+    },
+    {
+      "numero": 6,
+      "titulo": "Trabalho e projeto de vida",
+      "descricao": "Valorizar a diversidade de saberes e vivências culturais e apropriar-se de conhecimentos e experiências que lhe possibilitem entender as relações próprias do mundo do trabalho e fazer escolhas alinhadas ao exercício da cidadania e ao seu projeto de vida, com liberdade, autonomia, consciência crítica e responsabilidade."
+    },
+    {
+      "numero": 7,
+      "titulo": "Argumentação",
+      "descricao": "Argumentar com base em fatos, dados e informações confiáveis, para formular, negociar e defender ideias, pontos de vista e decisões comuns que respeitem e promovam os direitos humanos, a consciência socioambiental e o consumo responsável em âmbito local, regional e global, com posicionamento ético em relação ao cuidado de si mesmo, dos outros e do planeta."
+    },
+    {
+      "numero": 8,
+      "titulo": "Autoconhecimento e autocuidado",
+      "descricao": "Conhecer-se, apreciar-se e cuidar de sua saúde física e emocional, compreendendo-se na diversidade humana e reconhecendo suas emoções e as dos outros, com autocrítica e capacidade para lidar com elas."
+    },
+    {
+      "numero": 9,
+      "titulo": "Empatia e cooperação",
+      "descricao": "Exercitar a empatia, o diálogo, a resolução de conflitos e a cooperação, fazendo-se respeitar e promovendo o respeito ao outro e aos direitos humanos, com acolhimento e valorização da diversidade de indivíduos e de grupos sociais, seus saberes, identidades, culturas e potencialidades, sem preconceitos de qualquer natureza."
+    },
+    {
+      "numero": 10,
+      "titulo": "Responsabilidade e cidadania",
+      "descricao": "Agir pessoal e coletivamente com autonomia, responsabilidade, flexibilidade, resiliência e determinação, tomando decisões com base em princípios éticos, democráticos, inclusivos, sustentáveis e solidários."
+    }
+  ],
+  "competencias_especificas": [
+    {
+      "numero": 1,
+      "descricao": "Analisar fenômenos naturais e processos tecnológicos, com base nas interações e relações entre matéria e energia, para propor ações individuais e coletivas que aperfeiçoem processos produtivos, minimizem impactos socioambientais e melhorem as condições de vida em âmbito local, regional e global."
+    },
+    {
+      "numero": 2,
+      "descricao": "Analisar e utilizar interpretações sobre a dinâmica da Vida, da Terra e do Cosmos para elaborar argumentos, realizar previsões sobre o funcionamento e a evolução dos seres vivos e do Universo, e fundamentar e defender decisões éticas e responsáveis."
+    },
+    {
+      "numero": 3,
+      "descricao": "Investigar situações-problema e avaliar aplicações do conhecimento científico e tecnológico e suas implicações no mundo, utilizando procedimentos e linguagens próprios das Ciências da Natureza, para propor soluções que considerem demandas locais, regionais e/ou globais, e comunicar suas descobertas e conclusões a públicos variados, em diversos contextos e por meio de diferentes mídias e tecnologias digitais de informação e comunicação (TDIC)."
+    }
+  ],
+  "habilidades": [
+    {
+      "codigo": "EM13CNT101",
+      "competencia": 1,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Analisar e representar, com ou sem o uso de dispositivos e de aplicativos digitais específicos, as transformações e conservações em sistemas que envolvam quantidade de matéria, de energia e de movimento para realizar previsões sobre seus comportamentos em situações cotidianas e em processos produtivos que priorizem o desenvolvimento sustentável, o uso consciente dos recursos naturais e a preservação da vida em todas as suas formas."
+    },
+    {
+      "codigo": "EM13CNT102",
+      "competencia": 1,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Realizar previsões, avaliar intervenções e/ou construir protótipos de sistemas térmicos que visem à sustentabilidade, considerando sua composição e os efeitos das variáveis termodinâmicas sobre seu funcionamento, considerando também o uso de tecnologias digitais que auxiliem no cálculo de estimativas e no apoio à construção dos protótipos."
+    },
+    {
+      "codigo": "EM13CNT103",
+      "competencia": 1,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Utilizar o conhecimento sobre as radiações e suas origens para avaliar as potencialidades e os riscos de sua aplicação em equipamentos de uso cotidiano, na saúde, no ambiente, na indústria, na agricultura e na geração de energia elétrica."
+    },
+    {
+      "codigo": "EM13CNT104",
+      "competencia": 1,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Avaliar os benefícios e os riscos à saúde e ao ambiente, considerando a composição, a toxicidade e a reatividade de diferentes materiais e produtos, como também o nível de exposição a eles, posicionando-se criticamente e propondo soluções individuais e/ou coletivas para seus usos e descartes responsáveis."
+    },
+    {
+      "codigo": "EM13CNT105",
+      "competencia": 1,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Analisar os ciclos biogeoquímicos e interpretar os efeitos de fenômenos naturais e da interferência humana sobre esses ciclos, para promover ações individuais e/ou coletivas que minimizem consequências nocivas à vida."
+    },
+    {
+      "codigo": "EM13CNT106",
+      "competencia": 1,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Avaliar, com ou sem o uso de dispositivos e aplicativos digitais, tecnologias e possíveis soluções para as demandas que envolvam a geração, o transporte, a distribuição e o consumo de energia elétrica, considerando a disponibilidade de recursos, a eficiência energética, a relação custo/benefício, as características geográficas e ambientais, a produção de resíduos e os impactos socioambientais e culturais."
+    },
+    {
+      "codigo": "EM13CNT107",
+      "competencia": 1,
+      "exclusiva_cbtc_final": true,
+      "descricao": "Realizar previsões qualitativas e quantitativas sobre o funcionamento de geradores, motores elétricos e seus componentes, bobinas, transformadores, pilhas, baterias e dispositivos eletrônicos, com base na análise dos processos de transformação e condução de energia envolvidos – com ou sem o uso de dispositivos e aplicativos digitais –, para propor ações que visem à sustentabilidade."
+    },
+    {
+      "codigo": "EM13CNT201",
+      "competencia": 2,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Analisar e discutir modelos, teorias e leis propostos em diferentes épocas e culturas para comparar distintas explicações sobre o surgimento e a evolução da Vida, da Terra e do Universo com as teorias científicas aceitas atualmente."
+    },
+    {
+      "codigo": "EM13CNT202",
+      "competencia": 2,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Analisar as diversas formas de manifestação da vida em seus diferentes níveis de organização, bem como as condições ambientais favoráveis e os fatores que as limitam com ou sem o uso de dispositivos e aplicativos digitais (como softwares de simulação e de realidade virtual, entre outros)."
+    },
+    {
+      "codigo": "EM13CNT203",
+      "competencia": 2,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Avaliar e prever efeitos de intervenções nos ecossistemas, e seus impactos nos seres vivos e no corpo humano, com base nos mecanismos de manutenção da vida, nos ciclos da matéria e nas transformações e transferências de energia, utilizando representações e simulações sobre tais fatores, com ou sem o uso de dispositivos e aplicativos digitais (como softwares de simulação e de realidade virtual, entre outros)."
+    },
+    {
+      "codigo": "EM13CNT204",
+      "competencia": 2,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Elaborar explicações, previsões e cálculos a respeito dos movimentos de objetos na Terra, no Sistema Solar e no universo, com base na análise das interações gravitacionais, com ou sem o uso de dispositivos e aplicativos digitais (como softwares de simulação e de realidade virtual, entre outros)."
+    },
+    {
+      "codigo": "EM13CNT205",
+      "competencia": 2,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Interpretar resultados e realizar previsões sobre atividades experimentais, fenômenos naturais e processos tecnológicos, com base nas noções de probabilidade e incerteza, reconhecendo os limites explicativos das ciências."
+    },
+    {
+      "codigo": "EM13CNT206",
+      "competencia": 2,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Discutir a importância da preservação e conservação da biodiversidade, considerando parâmetros qualitativos e quantitativos, e avaliar os efeitos da ação humana e das políticas ambientais para a garantia da sustentabilidade do Planeta."
+    },
+    {
+      "codigo": "EM13CNT207",
+      "competencia": 2,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Identificar, analisar e discutir vulnerabilidades vinculadas às vivências e aos desafios contemporâneos aos quais as juventudes estão expostas, considerando os aspectos físicos, psicoemocionais e sociais, a fim de desenvolver e divulgar ações de prevenção e de promoção da saúde e do bem-estar."
+    },
+    {
+      "codigo": "EM13CNT208",
+      "competencia": 2,
+      "exclusiva_cbtc_final": true,
+      "descricao": "Aplicar os princípios da evolução biológica para analisar a história humana, considerando sua origem, diversificação, dispersão pelo planeta, e diferentes formas de interação com a natureza, valorizando e respeitando a diversidade étnica e cultural humana."
+    },
+    {
+      "codigo": "EM13CNT209",
+      "competencia": 2,
+      "exclusiva_cbtc_final": true,
+      "descricao": "Analisar a evolução estelar, associando-a aos modelos de origem e distribuição dos elementos químicos no universo, compreendendo suas relações com as condições necessárias ao surgimento de sistemas solares e planetários, suas estruturas e composições e as possibilidades de existência de vida, utilizando representações e simulações, com ou sem o uso de dispositivos e aplicativos digitais (como softwares de simulação e de realidade virtual, entre outros)."
+    },
+    {
+      "codigo": "EM13CNT301",
+      "competencia": 3,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Construir questões, elaborar hipóteses, previsões e estimativas, empregar instrumentos de medição e representar e interpretar modelos explicativos, dados e/ou resultados experimentais, para construir, avaliar e justificar conclusões no enfrentamento de situações-problema sob uma perspectiva científica."
+    },
+    {
+      "codigo": "EM13CNT302",
+      "competencia": 3,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Comunicar, a públicos variados, em diversos contextos, resultados de análises, pesquisas e/ou experimentos, elaborando e/ou interpretando textos, gráficos, tabelas, símbolos, códigos, sistemas de classificação e equações, por meio de diferentes linguagens, mídias, tecnologias digitais de informação e comunicação (TDIC), de modo a participar de debates em torno de temas científicos e/ou tecnológicos de relevância sociocultural e ambiental, e/ou promovê-los."
+    },
+    {
+      "codigo": "EM13CNT303",
+      "competencia": 3,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Interpretar textos de divulgação científica que tratem de temáticas das Ciências da Natureza, disponíveis em diferentes mídias, considerando a apresentação dos dados, tanto na forma de texto como em equações, gráficos e/ou tabelas, a consistência dos argumentos e a coerência das conclusões, visando a construir estratégias de seleção de fontes confiáveis de informações."
+    },
+    {
+      "codigo": "EM13CNT304",
+      "competencia": 3,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Analisar e debater situações controversas sobre a aplicação de conhecimentos da área de Ciências da Natureza (tais como tecnologias do DNA, tratamentos com células-tronco, neurotecnologias, produção de tecnologias de defesa, estratégias de controle de pragas, entre outros), com base em argumentos consistentes, legais, éticos e responsáveis, distinguindo diferentes pontos de vista."
+    },
+    {
+      "codigo": "EM13CNT305",
+      "competencia": 3,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Investigar e discutir o uso indevido de conhecimentos das Ciências da Natureza na justificativa de processos de discriminação, segregação e privação de direitos individuais e coletivos, em diferentes contextos sociais e históricos, para promover a equidade e o respeito à diversidade."
+    },
+    {
+      "codigo": "EM13CNT306",
+      "competencia": 3,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Avaliar os riscos envolvidos em atividades cotidianas, aplicando conhecimentos das Ciências da Natureza, para justificar o uso de equipamentos e recursos, bem como comportamentos de segurança, visando à integridade física, individual, coletiva e socioambiental, podendo fazer uso de dispositivos e aplicativos digitais que viabilizem a estruturação de simulações de tais riscos."
+    },
+    {
+      "codigo": "EM13CNT307",
+      "competencia": 3,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Analisar as propriedades dos materiais para avaliar a adequação de seu uso em diferentes aplicações (industriais, cotidianas, arquitetônicas ou tecnológicas) e/ou propor soluções seguras e sustentáveis, considerando seu contexto local e cotidiano."
+    },
+    {
+      "codigo": "EM13CNT308",
+      "competencia": 3,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Investigar e analisar o funcionamento de equipamentos elétricos e/ou eletrônicos e os sistemas de automação para compreender as tecnologias contemporâneas e avaliar seus impactos sociais, culturais e ambientais."
+    },
+    {
+      "codigo": "EM13CNT309",
+      "competencia": 3,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Analisar questões socioambientais, políticas e econômicas relativas à dependência do mundo atual em relação aos recursos não renováveis e discutir a necessidade de introdução de alternativas e novas tecnologias energéticas e de materiais, comparando diferentes tipos de motores e processos de produção de novos materiais."
+    },
+    {
+      "codigo": "EM13CNT310",
+      "competencia": 3,
+      "exclusiva_cbtc_final": false,
+      "descricao": "Investigar e analisar os efeitos de programas de infraestrutura e demais serviços básicos (saneamento, energia elétrica, transporte, telecomunicações, cobertura vacinal, atendimento primário à saúde e produção de alimentos, entre outros) e identificar necessidades locais e/ou regionais em relação a esses serviços, a fim de avaliar e/ou promover ações que contribuam para a melhoria na qualidade de vida e nas condições de saúde da população."
+    }
+  ]
+}

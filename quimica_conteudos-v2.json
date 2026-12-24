@@ -1,0 +1,314 @@
+{
+  "escola": {
+    "nome": "EEB Profª Lourdes Angela Sarturi Lago",
+    "endereco": "R. Caramuru, 300 – Bela Vista, Chapecó/SC",
+    "cep": "89804-180",
+    "telefone": "(49) 2049-7601",
+    "professor": "Renato C. Rocha",
+    "area": "Ciências da Natureza e suas Tecnologias",
+    "componente": "Química",
+    "carga_horaria": "2 aulas semanais (80h/ano)"
+  },
+  "series": [
+    {
+      "serie": "1ª Série E.M.",
+      "eixo": "Química Geral",
+      "trimestres": [
+        {
+          "trimestre": "1º Trimestre",
+          "unidade_tematica": "Matéria e Energia",
+          "itens": [
+            {
+              "id": "1-t1-01",
+              "objeto_conhecimento": "Introdução ao estudo da Química e conceitos fundamentais de matéria",
+              "conteudo": "Matéria, corpo e objeto; estados físicos e mudanças de estado",
+              "habilidades": [
+                "EM13CNT101",
+                "EM13CNT301",
+                "EM13CNT302"
+              ]
+            },
+            {
+              "id": "1-t1-02",
+              "objeto_conhecimento": "Propriedades da matéria, grandezas fundamentais e conversão de unidades",
+              "conteudo": "Grandezas fundamentais (massa, volume, temperatura), densidade, PF e PE; conversão de unidades",
+              "habilidades": [
+                "EM13CNT101",
+                "EM13CNT301"
+              ]
+            },
+            {
+              "id": "1-t1-03",
+              "objeto_conhecimento": "Substâncias puras, misturas e transformações da matéria",
+              "conteudo": "Substâncias simples e compostas; misturas homogêneas e heterogêneas; transformações físicas e químicas",
+              "habilidades": [
+                "EM13CNT101",
+                "EM13CNT307"
+              ]
+            },
+            {
+              "id": "1-t1-04",
+              "objeto_conhecimento": "Processos de separação de misturas",
+              "conteudo": "Métodos de separação de misturas (filtração, decantação, destilação, centrifugação etc.)",
+              "habilidades": [
+                "EM13CNT101",
+                "EM13CNT307",
+                "EM13CNT310"
+              ]
+            }
+          ]
+        },
+        {
+          "trimestre": "2º Trimestre",
+          "unidade_tematica": "Estrutura Atômica e Tabela Periódica",
+          "itens": [
+            {
+              "id": "1-t2-01",
+              "objeto_conhecimento": "Evolução dos modelos atômicos e estrutura do átomo",
+              "conteudo": "Modelos atômicos (Dalton, Thomson, Rutherford, Bohr); partículas subatômicas, número atômico e número de massa; íons",
+              "habilidades": [
+                "EM13CNT201",
+                "EM13CNT205",
+                "EM13CNT301"
+              ]
+            },
+            {
+              "id": "1-t2-02",
+              "objeto_conhecimento": "Distribuição eletrônica e formação dos elementos químicos",
+              "conteudo": "Diagrama de Linus Pauling; camada de valência; origem dos elementos e fusão nuclear estelar",
+              "habilidades": [
+                "EM13CNT103",
+                "EM13CNT201",
+                "EM13CNT202",
+                "EM13CNT209"
+              ]
+            },
+            {
+              "id": "1-t2-03",
+              "objeto_conhecimento": "Tabela Periódica e propriedades dos elementos",
+              "conteudo": "Organização em famílias e períodos; metais, ametais e gases nobres; elementos no cotidiano e propriedades periódicas",
+              "habilidades": [
+                "EM13CNT104",
+                "EM13CNT302",
+                "EM13CNT307"
+              ]
+            }
+          ]
+        },
+        {
+          "trimestre": "3º Trimestre",
+          "unidade_tematica": "Ligações Químicas e Química Inorgânica",
+          "itens": [
+            {
+              "id": "1-t3-01",
+              "objeto_conhecimento": "Ligações químicas (iônica, covalente e metálica)",
+              "conteudo": "Regra do octeto; ligação metálica, iônica e covalente; ligas metálicas; polaridade e geometria molecular",
+              "habilidades": [
+                "EM13CNT104",
+                "EM13CNT307"
+              ]
+            },
+            {
+              "id": "1-t3-02",
+              "objeto_conhecimento": "Funções inorgânicas",
+              "conteudo": "Ácidos, bases, sais e óxidos: propriedades, nomenclatura e aplicações no cotidiano",
+              "habilidades": [
+                "EM13CNT104",
+                "EM13CNT306",
+                "EM13CNT307"
+              ]
+            },
+            {
+              "id": "1-t3-03",
+              "objeto_conhecimento": "Reações químicas e leis ponderais",
+              "conteudo": "Reações químicas, balanceamento, reações de neutralização e conservação de massa",
+              "habilidades": [
+                "EM13CNT101",
+                "EM13CNT104",
+                "EM13CNT301"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "serie": "2ª Série E.M.",
+      "eixo": "Físico-Química",
+      "trimestres": [
+        {
+          "trimestre": "1º Trimestre",
+          "unidade_tematica": "Relações Quantitativas e Soluções",
+          "itens": [
+            {
+              "id": "2-t1-01",
+              "objeto_conhecimento": "Cálculo estequiométrico e leis ponderais",
+              "conteudo": "Estequiometria: mol, massa molar, relações de massa, volume e número de moléculas; reagente limitante e rendimento",
+              "habilidades": [
+                "EM13CNT101",
+                "EM13CNT301",
+                "EM13CNT302"
+              ]
+            },
+            {
+              "id": "2-t1-02",
+              "objeto_conhecimento": "Soluções e concentração",
+              "conteudo": "Classificação das soluções, solubilidade, concentração comum (g/L), molaridade (mol/L), título e diluição",
+              "habilidades": [
+                "EM13CNT101",
+                "EM13CNT104",
+                "EM13CNT301"
+              ]
+            },
+            {
+              "id": "2-t1-03",
+              "objeto_conhecimento": "Propriedades coligativas",
+              "conteudo": "Tonoscopia, ebulioscopia, crioscopia e osmose no cotidiano e na indústria",
+              "habilidades": [
+                "EM13CNT101",
+                "EM13CNT307"
+              ]
+            }
+          ]
+        },
+        {
+          "trimestre": "2º Trimestre",
+          "unidade_tematica": "Energia e Velocidade das Reações",
+          "itens": [
+            {
+              "id": "2-t2-01",
+              "objeto_conhecimento": "Termoquímica e transformações energéticas",
+              "conteudo": "Processos endotérmicos e exotérmicos; entalpia (ΔH); Lei de Hess; energia de ligação e combustíveis",
+              "habilidades": [
+                "EM13CNT101",
+                "EM13CNT102",
+                "EM13CNT309"
+              ]
+            },
+            {
+              "id": "2-t2-02",
+              "objeto_conhecimento": "Cinética química",
+              "conteudo": "Velocidade das reações, teoria das colisões, energia de ativação e fatores que alteram a velocidade (temperatura, catalisador, superfície, concentração)",
+              "habilidades": [
+                "EM13CNT101",
+                "EM13CNT203",
+                "EM13CNT301"
+              ]
+            }
+          ]
+        },
+        {
+          "trimestre": "3º Trimestre",
+          "unidade_tematica": "Equilíbrio Químico e Eletroquímica",
+          "itens": [
+            {
+              "id": "2-t3-01",
+              "objeto_conhecimento": "Equilíbrio químico e iônico (pH e pOH)",
+              "conteudo": "Constante de equilíbrio (Kc e Kp); Princípio de Le Chatelier; escala de pH e pOH; indicadores ácido-base",
+              "habilidades": [
+                "EM13CNT101",
+                "EM13CNT104",
+                "EM13CNT105"
+              ]
+            },
+            {
+              "id": "2-t3-02",
+              "objeto_conhecimento": "Eletroquímica: pilhas e eletrólise",
+              "conteudo": "Reações de oxirredução (NOX); pilhas e baterias (potencial de redução); eletrólise ígnea e aquosa; impactos ambientais de pilhas e baterias",
+              "habilidades": [
+                "EM13CNT107",
+                "EM13CNT104",
+                "EM13CNT106",
+                "EM13CNT308"
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "serie": "3ª Série E.M.",
+      "eixo": "Química Orgânica",
+      "trimestres": [
+        {
+          "trimestre": "1º Trimestre",
+          "unidade_tematica": "Química do Carbono e Funções Orgânicas",
+          "itens": [
+            {
+              "id": "3-t1-01",
+              "objeto_conhecimento": "Propriedades do carbono e cadeias carbônicas",
+              "conteudo": "Histórico da Química Orgânica; postulados de Kekulé; hibridização do carbono; classificação de cadeias carbônicas",
+              "habilidades": [
+                "EM13CNT201",
+                "EM13CNT307"
+              ]
+            },
+            {
+              "id": "3-t1-02",
+              "objeto_conhecimento": "Funções orgânicas e nomenclatura IUPAC",
+              "conteudo": "Hidrocarbonetos, funções oxigenadas (álcool, fenol, éter, aldeído, cetona, ácido carboxílico, éster) e nitrogenadas (amina, amida, nitrila)",
+              "habilidades": [
+                "EM13CNT104",
+                "EM13CNT302",
+                "EM13CNT307"
+              ]
+            }
+          ]
+        },
+        {
+          "trimestre": "2º Trimestre",
+          "unidade_tematica": "Isomeria e Reações Orgânicas",
+          "itens": [
+            {
+              "id": "3-t2-01",
+              "objeto_conhecimento": "Isomeria plana e espacial",
+              "conteudo": "Isomeria constitucional (cadeia, posição, função, compensação, tautomeria); isomeria geométrica (cis-trans) e óptica (enantiômeros e aplicações em fármacos)",
+              "habilidades": [
+                "EM13CNT104",
+                "EM13CNT202",
+                "EM13CNT307"
+              ]
+            },
+            {
+              "id": "3-t2-02",
+              "objeto_conhecimento": "Reações orgânicas",
+              "conteudo": "Reações de substituição, adição, eliminação, oxidação e esterificação; saponificação e biocombustíveis",
+              "habilidades": [
+                "EM13CNT101",
+                "EM13CNT104",
+                "EM13CNT309"
+              ]
+            }
+          ]
+        },
+        {
+          "trimestre": "3º Trimestre",
+          "unidade_tematica": "Polímeros, Biomoléculas e Química Ambiental",
+          "itens": [
+            {
+              "id": "3-t3-01",
+              "objeto_conhecimento": "Polímeros e biomoléculas",
+              "conteudo": "Polímeros sintéticos e naturais (plásticos, reciclagem, biodegradáveis); carboidratos, lipídios, proteínas e ácidos nucleicos",
+              "habilidades": [
+                "EM13CNT104",
+                "EM13CNT202",
+                "EM13CNT307"
+              ]
+            },
+            {
+              "id": "3-t3-02",
+              "objeto_conhecimento": "Radioatividade e química ambiental (revisão integrada ENEM)",
+              "conteudo": "Emissões radioativas, meia-vida, fusão e fissão nuclear; efeito estufa, chuva ácida, camada de ozônio, petróleo e fontes renováveis",
+              "habilidades": [
+                "EM13CNT103",
+                "EM13CNT105",
+                "EM13CNT304",
+                "EM13CNT309"
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

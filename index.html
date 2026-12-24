@@ -1,0 +1,1199 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Planejador de Química — Duas Trilhas (CBTCem/SC & BNCC)</title>
+<style>
+  :root {
+    --bg: #f4f6f8;
+    --surface: #ffffff;
+    --header: #1e2229;
+    --header-text: #f3f4f6;
+    --primary: #1f5c99;
+    --primary-hover: #174775;
+    --accent: #0f766e;
+    --accent-hover: #115e59;
+    --border: #d1d5db;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --badge-bg: #e0eefc;
+    --badge-text: #154370;
+    --badge-sc-bg: #dcfce7;
+    --badge-sc-text: #166534;
+    --ok-bg: #ecfdf5;
+    --ok-text: #065f46;
+    --warn-bg: #fffbeb;
+    --warn-text: #92400e;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.45;
+  }
+  header {
+    background: var(--header);
+    color: var(--header-text);
+    padding: 16px 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+  header h1 { margin: 0; font-size: 1.2rem; font-weight: 700; }
+  header p { margin: 2px 0 0; font-size: 0.85rem; color: #9ca3af; }
+  .status-pill {
+    font-size: 0.78rem;
+    padding: 5px 10px;
+    border-radius: 999px;
+    background: var(--ok-bg);
+    color: var(--ok-text);
+    font-weight: 600;
+  }
+  .status-pill.warn { background: var(--warn-bg); color: var(--warn-text); }
+  .container { max-width: 1120px; margin: 0 auto; padding: 16px; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 16px; }
+  .tab-btn {
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .tab-btn:hover { background: #eef2f6; }
+  .tab-btn.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 12px;
+  }
+  label {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+    margin-bottom: 4px;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+  }
+  input[type="text"], select, textarea {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    font-size: 0.92rem;
+    font-family: inherit;
+    background: #fff;
+    color: var(--text);
+  }
+  textarea { resize: vertical; min-height: 76px; }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; }
+  .btn {
+    border: none;
+    border-radius: 6px;
+    padding: 9px 14px;
+    font-size: 0.9rem;
+    font-weight: 600;
+    cursor: pointer;
+    background: var(--primary);
+    color: #fff;
+    transition: background 0.15s ease;
+  }
+  .btn:hover { background: var(--primary-hover); }
+  .btn.accent { background: var(--accent); }
+  .btn.accent:hover { background: var(--accent-hover); }
+  .btn.secondary { background: #e5e7eb; color: #1f2937; }
+  .btn.secondary:hover { background: #d1d5db; }
+  .trimestre-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    margin-top: 12px;
+    background: #fafbfc;
+  }
+  .trimestre-box h3 { margin: 0 0 8px; font-size: 1rem; color: var(--primary); }
+  .item-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px;
+    border: 1px solid #e5e7eb;
+    border-radius: 6px;
+    background: #fff;
+    margin-bottom: 8px;
+    cursor: pointer;
+  }
+  .item-row:hover { border-color: #93c5fd; }
+  .item-row input[type="checkbox"] { margin-top: 3px; transform: scale(1.15); cursor: pointer; }
+  .item-title { font-weight: 600; font-size: 0.93rem; }
+  .item-sub { font-size: 0.84rem; color: var(--muted); margin-top: 2px; }
+  .badge {
+    display: inline-block;
+    font-size: 0.74rem;
+    font-weight: 700;
+    padding: 2px 7px;
+    border-radius: 4px;
+    background: var(--badge-bg);
+    color: var(--badge-text);
+    margin: 4px 4px 0 0;
+  }
+  .badge.sc { background: var(--badge-sc-bg); color: var(--badge-sc-text); }
+  .hab-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 8px;
+    margin-top: 10px;
+  }
+  .hab-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px 10px;
+    background: #fff;
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+  .hab-card.selected { border-color: var(--primary); background: #f0f7ff; }
+  .preview-wrap {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 16px;
+    background: #fff;
+    overflow-x: auto;
+  }
+  table.doc-table { width: 100%; border-collapse: collapse; font-size: 0.88rem; }
+  table.doc-table th, table.doc-table td {
+    border: 1px solid #1f2937;
+    padding: 8px 10px;
+    vertical-align: top;
+    text-align: left;
+  }
+  table.doc-table th { background: #e8eef5; font-weight: 700; }
+  .hidden { display: none !important; }
+  .toast {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    background: #111827;
+    color: #fff;
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-size: 0.88rem;
+    font-weight: 600;
+    box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.2s ease;
+  }
+  .toast.show { opacity: 1; }
+  .local-loader {
+    background: var(--warn-bg);
+    border: 1px solid #fcd34d;
+    color: var(--warn-text);
+    padding: 12px;
+    border-radius: 8px;
+    margin-bottom: 16px;
+    font-size: 0.86rem;
+  }
+  @media print {
+    header, .tabs, .no-print, .local-loader { display: none !important; }
+    .container { max-width: 100%; padding: 0; }
+    .card, .preview-wrap { border: none; box-shadow: none; padding: 0; }
+  }
+
+  .custom-box {
+    border: 1px dashed var(--accent);
+    border-radius: 8px;
+    padding: 14px;
+    margin-top: 14px;
+    background: #f0fdfa;
+  }
+  .custom-box h3 { margin: 0 0 8px; font-size: 0.98rem; color: var(--accent); }
+  .btn-del {
+    margin-left: auto;
+    border: 1px solid #fecaca;
+    background: #fef2f2;
+    color: #991b1b;
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    flex-shrink: 0;
+  }
+  .btn-del:hover { background: #fee2e2; }
+  .sug-wrap { margin-top: 8px; font-size: 0.82rem; color: var(--text); }
+  .badge.custom { background: #fef3c7; color: #92400e; }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div>
+    <h1>Planejador de Química — CBTCem/SC &amp; BNCC</h1>
+    <p>EEB Profª Lourdes Angela Sarturi Lago • 1ª, 2ª e 3ª séries do Ensino Médio</p>
+  </div>
+  <div id="statusPill" class="status-pill warn">Carregando JSONs...</div>
+</header>
+
+<div class="container">
+  <div id="localLoader" class="local-loader hidden">
+    <strong>Modo local detectado (<code>file://</code>):</strong>
+    Selecione os 3 arquivos JSON abaixo para testar localmente. No GitHub Pages, eles carregam automaticamente da mesma pasta.
+    <div class="btn-row">
+      <label style="display:inline-flex;align-items:center;gap:6px;text-transform:none;font-size:0.84rem;color:#1f2937;">
+        cbtc_sc_cnt.json: <input type="file" id="fileCbtc" accept=".json" />
+      </label>
+      <label style="display:inline-flex;align-items:center;gap:6px;text-transform:none;font-size:0.84rem;color:#1f2937;">
+        bncc_cnt.json: <input type="file" id="fileBncc" accept=".json" />
+      </label>
+      <label style="display:inline-flex;align-items:center;gap:6px;text-transform:none;font-size:0.84rem;color:#1f2937;">
+        quimica_conteudos-v2.json: <input type="file" id="fileConteudos" accept=".json" />
+      </label>
+    </div>
+  </div>
+
+  <div class="tabs no-print">
+    <button class="tab-btn active" data-tab="banco">1. Banco de Conteúdos &amp; Habilidades</button>
+    <button class="tab-btn" data-tab="mensal">2. Sequência Didática (Mensal)</button>
+    <button class="tab-btn" data-tab="anual">3. Planejamento Anual</button>
+  </div>
+
+  <!-- ABA 1: BANCO DE CONTEÚDOS -->
+  <section id="tab-banco" class="tab-panel">
+    <div class="card">
+      <div class="grid">
+        <div>
+          <label for="selFonte">Fonte Curricular</label>
+          <select id="selFonte">
+            <option value="ambas">Ambas (CBTCem/SC 2021 + BNCC)</option>
+            <option value="cbtc">Somente CBTCem/SC (Caderno 2 – 2021)</option>
+            <option value="bncc">Somente BNCC (PDF enviado)</option>
+          </select>
+        </div>
+        <div>
+          <label for="selSerie">Série / Eixo</label>
+          <select id="selSerie"></select>
+        </div>
+        <div>
+          <label for="selTrimestre">Filtrar Trimestre</label>
+          <select id="selTrimestre">
+            <option value="todos">Todos os trimestres</option>
+            <option value="1º Trimestre">1º Trimestre</option>
+            <option value="2º Trimestre">2º Trimestre</option>
+            <option value="3º Trimestre">3º Trimestre</option>
+          </select>
+        </div>
+        <div>
+          <label for="buscaConteudo">Buscar conteúdo ou código</label>
+          <input type="text" id="buscaConteudo" placeholder="Ex.: pilhas, estequiometria, EM13CNT107..." />
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button class="btn secondary" id="btnMarcarTodos">Marcar visíveis</button>
+        <button class="btn secondary" id="btnLimparSelecao">Limpar seleção</button>
+        <button class="btn accent" id="btnIrMensal">Gerar Sequência Didática →</button>
+      </div>
+
+            <div id="listaConteudos"></div>
+
+      <div class="custom-box">
+        <h3>+ Adicionar conteúdo personalizado (fora da lista)</h3>
+        <div class="grid">
+          <div>
+            <label for="cTrimestre">Trimestre de destino</label>
+            <select id="cTrimestre">
+              <option value="1º Trimestre">1º Trimestre</option>
+              <option value="2º Trimestre">2º Trimestre</option>
+              <option value="3º Trimestre">3º Trimestre</option>
+            </select>
+          </div>
+          <div>
+            <label for="cObjeto">Objeto de conhecimento (opcional)</label>
+            <input type="text" id="cObjeto" placeholder="Ex.: Química dos Alimentos" />
+          </div>
+          <div style="grid-column: 1 / -1;">
+            <label for="cConteudo">Conteúdo / recorte específico</label>
+            <input type="text" id="cConteudo" placeholder="Ex.: Titulação ácido-base, pilhas de Daniell, pureza e rendimento, polímeros biodegradáveis..." />
+          </div>
+        </div>
+        <div id="sugestaoHabs" class="sug-wrap">Digite um conteúdo acima para ver as habilidades sugeridas automaticamente.</div>
+        <div class="btn-row">
+          <button class="btn accent" id="btnAddCustom" type="button">Adicionar e selecionar conteúdo</button>
+          <button class="btn secondary" id="btnExportJson" type="button">Exportar JSON atualizado</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;">
+        <div>
+          <h3 style="margin:0;font-size:1rem;">Habilidades (EM13CNT) selecionadas</h3>
+          <p style="margin:2px 0 0;font-size:0.82rem;color:var(--muted);">
+            As habilidades marcadas com <span class="badge sc" style="margin:0;">SC/2018 Final</span> constam no CBTCem/SC (2021) e não apareciam na versão preliminar da BNCC enviada.
+          </p>
+        </div>
+        <span id="contadorHab" class="badge">0 selecionadas</span>
+      </div>
+      <div id="listaHabilidades" class="hab-grid"></div>
+    </div>
+  </section>
+
+  <!-- ABA 2: SEQUÊNCIA DIDÁTICA (MENSAL) -->
+  <section id="tab-mensal" class="tab-panel hidden">
+    <div class="card no-print">
+      <h2 style="margin:0 0 12px;font-size:1.08rem;">Dados da Sequência Didática (Mensal)</h2>
+      <div class="grid">
+        <div><label for="mPeriodo">Período</label><input type="text" id="mPeriodo" value="19/02 a 20/03/2027" /></div>
+        <div><label for="mTurma">Série / Turma</label><input type="text" id="mTurma" value="1ª Série E.M." /></div>
+        <div><label for="mAulas">Nº de aulas</label><input type="text" id="mAulas" value="10 aulas" /></div>
+        <div><label for="mProfessor">Professor</label><input type="text" id="mProfessor" value="Renato C. Rocha" /></div>
+      </div>
+      <div class="grid" style="margin-top:12px;">
+        <div>
+          <label for="mCriterios">Critério(s) de avaliação</label>
+          <textarea id="mCriterios">Aplicação correta dos conceitos e execução das tarefas da Trilha Base (referencial único das avaliações formais); participação ativa e acompanhamento dos vistos registrados em sala. A Trilha de Aprofundamento é voluntária e de acesso aberto, sem bônus obrigatório nem prejuízo avaliativo para quem opta pela Trilha Base.</textarea>
+        </div>
+        <div>
+          <label for="mMetodologia">Caminho metodológico (passo a passo)</label>
+          <textarea id="mMetodologia">Aulas de 45 minutos em Metodologia de Duas Trilhas:
+• 5 min — Chamada e organização da turma.
+• 5 min — Retomada de pendências e dúvidas da aula anterior.
+• 10 min — Núcleo Comum: explicação frontal padronizada para toda a turma com slides de apoio (fundo escuro #1E2229), exemplo resolvido e link digital permanente de livre consulta.
+• 20 min — Duas Trilhas simultâneas: Trilha Base (exercícios guiados e de aplicação direta, com suporte digital) e Trilha de Aprofundamento (resolução voluntária no quadro em nível vestibular/ENEM, de acesso aberto a qualquer estudante que concluir a base ou desejar ir além), com mediação do professor.
+• 5 min — Correção coletiva e registro de vistos.</textarea>
+        </div>
+        <div>
+          <label for="mInstrumentos">Instrumentos de avaliação</label>
+          <textarea id="mInstrumentos">Provas formais elaboradas exclusivamente com base no conteúdo e no nível da Trilha Base; exercícios guiados de sala, listas de atividades disponíveis no link da turma, registro de vistos no diário/planilha e acompanhamento contínuo (recuperação paralela).</textarea>
+        </div>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="btnCopiarMensalHtml">Copiar Tabela (Word / Google Docs)</button>
+        <button class="btn accent" id="btnCopiarMensalTxt">Copiar Texto Simples</button>
+        <button class="btn secondary" onclick="window.print()">Imprimir / Salvar PDF</button>
+      </div>
+    </div>
+    <div class="card"><div id="previewMensal" class="preview-wrap"></div></div>
+  </section>
+
+  <!-- ABA 3: PLANEJAMENTO ANUAL -->
+  <section id="tab-anual" class="tab-panel hidden">
+    <div class="card no-print">
+      <h2 style="margin:0 0 12px;font-size:1.08rem;">Dados do Planejamento Anual</h2>
+      <div class="grid">
+        <div><label for="aAno">Ano Letivo</label><input type="text" id="aAno" value="2027" /></div>
+        <div><label for="aCarga">Carga Horária</label><input type="text" id="aCarga" value="2 aulas semanais (80h/ano)" /></div>
+        <div><label for="aProfessor">Professor(a)</label><input type="text" id="aProfessor" value="Renato C. Rocha" /></div>
+        <div><label for="aSeriePreview">Série exibida</label><select id="aSeriePreview"></select></div>
+      </div>
+      <div style="margin-top:12px;">
+        <label for="aMetodologia">Pressupostos teórico-metodológicos</label>
+        <textarea id="aMetodologia">A metodologia de Duas Trilhas adotada nesta disciplina fundamenta-se nos princípios de diferenciação pedagógica (equidade) e desenvolvimento da autonomia estudantil, visando atender simultaneamente estudantes em fase de consolidação de competências essenciais e estudantes que já dominam a base e demandam desafios de nível pré-vestibular/ENEM. Todas as aulas (45 min) seguem organização temporal fixa: 5 min de chamada, 5 min de retomada de pendências, 10 min de Núcleo Comum (exposição frontal padronizada com slides e repositório digital de livre consulta via link da turma), 20 min de execução das Duas Trilhas e 5 min finais de correção e registro de vistos. A Trilha Base, estruturada com exercícios de aplicação direta e guiada, constitui o referencial único das avaliações formais da disciplina. A Trilha de Aprofundamento, de adesão voluntária e acesso aberto, mediada diretamente no quadro, não gera bônus obrigatório nem prejuízo avaliativo a quem opta pela Trilha Base, assegurando equidade no processo de ensino-aprendizagem e pleno atendimento aos diferentes ritmos da turma.</textarea>
+      </div>
+      <div class="btn-row">
+        <button class="btn" id="btnCopiarAnualHtml">Copiar Planejamento Anual (Word / Google Docs)</button>
+        <button class="btn accent" id="btnCopiarAnualTxt">Copiar Texto Simples</button>
+        <button class="btn secondary" onclick="window.print()">Imprimir / Salvar PDF</button>
+      </div>
+    </div>
+    <div class="card"><div id="previewAnual" class="preview-wrap"></div></div>
+  </section>
+</div>
+
+<div id="toast" class="toast">Copiado!</div>
+
+<script>
+  let CBTC = null;
+  let BNCC = null;
+  let CONTEUDOS = null;
+  let selectedItemIds = new Set();
+  let selectedHabCodes = new Set();
+  let habsManualOverride = false;
+
+  const $ = id => document.getElementById(id);
+
+  function showToast(msg) {
+    const t = $("toast");
+    t.textContent = msg;
+    t.classList.add("show");
+    clearTimeout(window.__toastTimer);
+    window.__toastTimer = setTimeout(() => t.classList.remove("show"), 2200);
+  }
+
+  function escapeHtml(s) {
+    return String(s || "").replace(/[&<>"']/g, m => ({
+      "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[m]));
+  }
+
+  function getFonte() {
+    return $("selFonte").value || "ambas";
+  }
+
+  function getActiveBase() {
+    const f = getFonte();
+    if (f === "bncc" && BNCC) return BNCC;
+    return CBTC || BNCC;
+  }
+
+  function getHabilidadesList() {
+    const f = getFonte();
+    if (f === "bncc" && BNCC) return BNCC.habilidades;
+    if (CBTC) return CBTC.habilidades;
+    return BNCC ? BNCC.habilidades : [];
+  }
+
+  function getHabByCode(code) {
+    const cbtcH = CBTC?.habilidades.find(h => h.codigo === code);
+    const bnccH = BNCC?.habilidades.find(h => h.codigo === code);
+    const f = getFonte();
+    if (f === "bncc") return bnccH || cbtcH || null;
+    if (f === "cbtc") return cbtcH || bnccH || null;
+    return cbtcH || bnccH || null;
+  }
+
+  async function loadData() {
+    try {
+      const [rCbtc, rBncc, rCont] = await Promise.all([
+        fetch("./cbtc_sc_cnt.json"),
+        fetch("./bncc_cnt.json"),
+        fetch("./quimica_conteudos-v2.json")
+      ]);
+      if (!rCbtc.ok || !rBncc.ok || !rCont.ok) throw new Error("Falha HTTP");
+      CBTC = await rCbtc.json();
+      BNCC = await rBncc.json();
+      CONTEUDOS = await rCont.json();
+      onDataReady("CBTCem/SC + BNCC carregados");
+    } catch {
+      $("statusPill").textContent = "Aguardando arquivos JSON";
+      $("statusPill").classList.add("warn");
+      $("localLoader").classList.remove("hidden");
+    }
+  }
+
+  function setupLocalFileInputs() {
+    const readJson = (input, target) => {
+      input.addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          try {
+            const parsed = JSON.parse(ev.target.result);
+            if (target === "cbtc") CBTC = parsed;
+            else if (target === "bncc") BNCC = parsed;
+            else CONTEUDOS = parsed;
+            if (CBTC && BNCC && CONTEUDOS) {
+              $("localLoader").classList.add("hidden");
+              onDataReady("JSONs carregados localmente");
+            }
+          } catch {
+            alert("Arquivo JSON inválido.");
+          }
+        };
+        reader.readAsText(file, "utf-8");
+      });
+    };
+    readJson($("fileCbtc"), "cbtc");
+    readJson($("fileBncc"), "bncc");
+    readJson($("fileConteudos"), "conteudos");
+  }
+
+
+  const STORAGE_KEY = "planejador_quimica_custom_v1";
+
+  const STOPWORDS = new Set([
+    "a","o","as","os","de","do","da","dos","das","em","no","na","nos","nas","por","para",
+    "com","sem","e","ou","que","um","uma","uns","umas","ao","aos","à","às","se","sua","seu",
+    "suas","seus","sobre","entre","como","mais","menos","pelo","pela","pelos","pelas","ser",
+    "estudo","conceitos","basicos","introducao","aplicacao","aplicacoes","cotidiano","aula"
+  ]);
+
+  const SYNONYMS = {
+    "estequiometria": ["EM13CNT101", "EM13CNT301"],
+    "mol": ["EM13CNT101", "EM13CNT301"],
+    "pureza": ["EM13CNT101", "EM13CNT301"],
+    "rendimento": ["EM13CNT101", "EM13CNT301"],
+    "limitante": ["EM13CNT101", "EM13CNT301"],
+    "titulacao": ["EM13CNT101", "EM13CNT301", "EM13CNT104"],
+    "ph": ["EM13CNT104", "EM13CNT105", "EM13CNT301"],
+    "poh": ["EM13CNT104", "EM13CNT105", "EM13CNT301"],
+    "acido": ["EM13CNT104", "EM13CNT306", "EM13CNT307"],
+    "base": ["EM13CNT104", "EM13CNT306", "EM13CNT307"],
+    "sal": ["EM13CNT104", "EM13CNT307"],
+    "oxido": ["EM13CNT104", "EM13CNT105"],
+    "neutralizacao": ["EM13CNT101", "EM13CNT104"],
+    "pilha": ["EM13CNT107", "EM13CNT106", "EM13CNT308"],
+    "bateria": ["EM13CNT107", "EM13CNT106", "EM13CNT308"],
+    "daniell": ["EM13CNT107", "EM13CNT106"],
+    "eletrolise": ["EM13CNT107", "EM13CNT106", "EM13CNT308"],
+    "oxirreducao": ["EM13CNT107", "EM13CNT104"],
+    "nox": ["EM13CNT107", "EM13CNT104"],
+    "termoquimica": ["EM13CNT101", "EM13CNT102", "EM13CNT309"],
+    "entalpia": ["EM13CNT101", "EM13CNT102"],
+    "hess": ["EM13CNT101", "EM13CNT102"],
+    "exotermico": ["EM13CNT101", "EM13CNT102"],
+    "endotermico": ["EM13CNT101", "EM13CNT102"],
+    "combustivel": ["EM13CNT101", "EM13CNT102", "EM13CNT309"],
+    "biocombustivel": ["EM13CNT101", "EM13CNT309"],
+    "cinetica": ["EM13CNT101", "EM13CNT301"],
+    "velocidade": ["EM13CNT101", "EM13CNT301"],
+    "catalisador": ["EM13CNT101", "EM13CNT203"],
+    "equilibrio": ["EM13CNT101", "EM13CNT105"],
+    "chatelier": ["EM13CNT101", "EM13CNT105"],
+    "solucao": ["EM13CNT101", "EM13CNT301"],
+    "concentracao": ["EM13CNT101", "EM13CNT301"],
+    "molaridade": ["EM13CNT101", "EM13CNT301"],
+    "diluicao": ["EM13CNT101", "EM13CNT301"],
+    "ligacao": ["EM13CNT104", "EM13CNT307"],
+    "ionica": ["EM13CNT104", "EM13CNT307"],
+    "covalente": ["EM13CNT104", "EM13CNT307"],
+    "metalica": ["EM13CNT104", "EM13CNT307"],
+    "octeto": ["EM13CNT307"],
+    "polaridade": ["EM13CNT104", "EM13CNT307"],
+    "geometria": ["EM13CNT307"],
+    "atomo": ["EM13CNT201", "EM13CNT205"],
+    "atomico": ["EM13CNT201", "EM13CNT205"],
+    "eletronica": ["EM13CNT201", "EM13CNT209"],
+    "tabela": ["EM13CNT104", "EM13CNT302", "EM13CNT307"],
+    "periodica": ["EM13CNT104", "EM13CNT302", "EM13CNT307"],
+    "estrela": ["EM13CNT209", "EM13CNT201"],
+    "estelar": ["EM13CNT209", "EM13CNT201"],
+    "fusao": ["EM13CNT103", "EM13CNT209"],
+    "radioatividade": ["EM13CNT103", "EM13CNT104", "EM13CNT304"],
+    "radiacao": ["EM13CNT103", "EM13CNT104"],
+    "carbono": ["EM13CNT201", "EM13CNT307"],
+    "organica": ["EM13CNT104", "EM13CNT307"],
+    "isomeria": ["EM13CNT104", "EM13CNT202", "EM13CNT307"],
+    "polimero": ["EM13CNT104", "EM13CNT307", "EM13CNT309"],
+    "plastico": ["EM13CNT104", "EM13CNT307", "EM13CNT309"],
+    "biodegradavel": ["EM13CNT104", "EM13CNT307", "EM13CNT309"],
+    "petroleo": ["EM13CNT105", "EM13CNT309"],
+    "alimento": ["EM13CNT104", "EM13CNT202", "EM13CNT310"],
+    "agrotoxico": ["EM13CNT104", "EM13CNT105", "EM13CNT304"],
+    "toxicidade": ["EM13CNT104", "EM13CNT306"],
+    "separacao": ["EM13CNT101", "EM13CNT307", "EM13CNT310"],
+    "mistura": ["EM13CNT101", "EM13CNT307"],
+    "densidade": ["EM13CNT101", "EM13CNT301"],
+    "agua": ["EM13CNT105", "EM13CNT310", "EM13CNT104"],
+    "saneamento": ["EM13CNT310", "EM13CNT105"],
+    "ozonio": ["EM13CNT105", "EM13CNT203"],
+    "estufa": ["EM13CNT105", "EM13CNT203", "EM13CNT309"]
+  };
+
+  function normalizeText(s) {
+    return String(s || "")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function suggestHabsForText(text) {
+    const norm = normalizeText(text);
+    const words = norm.split(/[^a-z0-9]+/).filter(w => w.length >= 2 && !STOPWORDS.has(w));
+    const scores = {};
+
+    // 1. Dictionary / synonym matching (strong signal)
+    words.forEach(w => {
+      Object.keys(SYNONYMS).forEach(key => {
+        if (w === key || w.startsWith(key) || (w.length >= 5 && key.startsWith(w))) {
+          SYNONYMS[key].forEach(code => {
+            scores[code] = (scores[code] || 0) + 4;
+          });
+        }
+      });
+    });
+
+    // 2. Direct keyword overlap against loaded skill descriptions
+    const list = getHabilidadesList();
+    list.forEach(h => {
+      const descNorm = normalizeText(h.descricao + " " + h.codigo);
+      words.forEach(w => {
+        if (w.length >= 4 && descNorm.includes(w)) {
+          scores[h.codigo] = (scores[h.codigo] || 0) + 2;
+        }
+      });
+    });
+
+    return Object.entries(scores)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 4)
+      .map(([code]) => code);
+  }
+
+  function getSavedCustomItems() {
+    try {
+      return JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    } catch {
+      return [];
+    }
+  }
+
+  function saveCustomItems(arr) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(arr));
+    } catch {}
+  }
+
+  function mergeCustomItemsIntoConteudos() {
+    if (!CONTEUDOS) return;
+    const customs = getSavedCustomItems();
+    customs.forEach(c => {
+      const s = CONTEUDOS.series[c.serieIdx];
+      if (!s) return;
+      const t = s.trimestres.find(tr => tr.trimestre === c.trimestre);
+      if (!t) return;
+      if (!t.itens.some(it => it.id === c.item.id)) {
+        t.itens.push({ ...c.item, custom: true });
+      }
+    });
+  }
+
+  function updateSugestaoPreview() {
+    const obj = $("cObjeto").value.trim();
+    const cont = $("cConteudo").value.trim();
+    const box = $("sugestaoHabs");
+    if (!obj && !cont) {
+      box.textContent = "Digite um conteúdo acima para ver as habilidades sugeridas automaticamente.";
+      return;
+    }
+    const sug = suggestHabsForText(`${obj} ${cont}`);
+    if (!sug.length) {
+      box.innerHTML = `Nenhuma habilidade sugerida automaticamente para estes termos. Você poderá marcar manualmente nos cartões abaixo.`;
+      return;
+    }
+    const exclusiveSC = new Set(["EM13CNT107", "EM13CNT208", "EM13CNT209"]);
+    box.innerHTML = `<strong>Sugestões automáticas:</strong> ` + sug.map(c => {
+      const isSc = exclusiveSC.has(c);
+      return `<span class="badge ${isSc ? 'sc' : ''}">${escapeHtml(c)}${isSc ? ' (SC)' : ''}</span>`;
+    }).join("");
+  }
+
+  function addCustomItem() {
+    if (!CONTEUDOS) return;
+    const serieIdx = parseInt($("selSerie").value || "0", 10);
+    const trimestre = $("cTrimestre").value;
+    const conteudo = $("cConteudo").value.trim();
+    const objeto = $("cObjeto").value.trim() || conteudo;
+    if (!conteudo) {
+      showToast("Digite o conteúdo específico antes de adicionar.");
+      $("cConteudo").focus();
+      return;
+    }
+    const sug = suggestHabsForText(`${objeto} ${conteudo}`);
+    const id = `custom-${Date.now()}`;
+    const item = {
+      id,
+      objeto_conhecimento: objeto,
+      conteudo,
+      habilidades: sug,
+      custom: true
+    };
+    const serie = CONTEUDOS.series[serieIdx];
+    const triObj = serie?.trimestres.find(tr => tr.trimestre === trimestre);
+    if (!triObj) return;
+    triObj.itens.push(item);
+
+    const saved = getSavedCustomItems();
+    saved.push({ serieIdx, trimestre, item });
+    saveCustomItems(saved);
+
+    selectedItemIds.add(id);
+    habsManualOverride = false;
+    syncHabsFromItems();
+
+    $("cObjeto").value = "";
+    $("cConteudo").value = "";
+    updateSugestaoPreview();
+    renderAll();
+    showToast("Conteúdo personalizado adicionado e selecionado!");
+  }
+
+  function removeCustomItem(id) {
+    if (!CONTEUDOS) return;
+    CONTEUDOS.series.forEach(s => {
+      s.trimestres.forEach(t => {
+        t.itens = t.itens.filter(it => it.id !== id);
+      });
+    });
+    const saved = getSavedCustomItems().filter(c => c.item.id !== id);
+    saveCustomItems(saved);
+    selectedItemIds.delete(id);
+    habsManualOverride = false;
+    syncHabsFromItems();
+    renderAll();
+    showToast("Conteúdo personalizado removido.");
+  }
+
+  function exportUpdatedJson() {
+    if (!CONTEUDOS) return;
+    const clean = JSON.parse(JSON.stringify(CONTEUDOS));
+    clean.series.forEach(s => {
+      s.trimestres.forEach(t => {
+        t.itens.forEach(it => { delete it.custom; });
+      });
+    });
+    const blob = new Blob([JSON.stringify(clean, null, 2)], { type: "application/json;charset=utf-8" });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = "quimica_conteudos-v3.json";
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+    showToast("JSON exportado (quimica_conteudos-v3.json)!");
+  }
+
+  function onDataReady(msg) {
+    $("statusPill").textContent = msg;
+    $("statusPill").classList.remove("warn");
+    const esc = CONTEUDOS.escola || {};
+    if (esc.professor) {
+      $("mProfessor").value = esc.professor;
+      $("aProfessor").value = esc.professor;
+    }
+    if (esc.carga_horaria) $("aCarga").value = esc.carga_horaria;
+
+    mergeCustomItemsIntoConteudos();
+    const sel = $("selSerie");
+    const selA = $("aSeriePreview");
+    sel.innerHTML = "";
+    selA.innerHTML = "";
+    CONTEUDOS.series.forEach((s, idx) => {
+      const opt = document.createElement("option");
+      opt.value = idx;
+      opt.textContent = `${s.serie} — ${s.eixo}`;
+      sel.appendChild(opt);
+      selA.appendChild(opt.cloneNode(true));
+    });
+
+    if (CONTEUDOS.series[0]?.trimestres[0]?.itens[0]) {
+      selectedItemIds.add(CONTEUDOS.series[0].trimestres[0].itens[0].id);
+    }
+    syncHabsFromItems();
+    renderAll();
+  }
+
+  function getCurrentSerie() {
+    if (!CONTEUDOS) return null;
+    const idx = parseInt($("selSerie").value || "0", 10);
+    return CONTEUDOS.series[idx] || CONTEUDOS.series[0];
+  }
+
+  function getAllItemsMap() {
+    const map = {};
+    if (!CONTEUDOS) return map;
+    CONTEUDOS.series.forEach(s => {
+      s.trimestres.forEach(t => {
+        t.itens.forEach(it => {
+          map[it.id] = { ...it, serie: s.serie, eixo: s.eixo, trimestre: t.trimestre, unidade_tematica: t.unidade_tematica };
+        });
+      });
+    });
+    return map;
+  }
+
+  function syncHabsFromItems() {
+    if (!habsManualOverride) selectedHabCodes.clear();
+    const map = getAllItemsMap();
+    selectedItemIds.forEach(id => {
+      const it = map[id];
+      if (it && Array.isArray(it.habilidades)) {
+        it.habilidades.forEach(c => selectedHabCodes.add(c));
+      }
+    });
+  }
+
+  function renderConteudos() {
+    const container = $("listaConteudos");
+    const serie = getCurrentSerie();
+    if (!serie) return;
+    const triFilter = $("selTrimestre").value;
+    const query = $("buscaConteudo").value.trim().toLowerCase();
+    const exclusiveSC = new Set(["EM13CNT107", "EM13CNT208", "EM13CNT209"]);
+
+    container.innerHTML = "";
+    serie.trimestres.forEach(t => {
+      if (triFilter !== "todos" && t.trimestre !== triFilter) return;
+      const filtered = t.itens.filter(it => {
+        if (!query) return true;
+        const hay = `${it.objeto_conhecimento} ${it.conteudo} ${(it.habilidades || []).join(" ")}`.toLowerCase();
+        return hay.includes(query);
+      });
+      if (!filtered.length) return;
+
+      const box = document.createElement("div");
+      box.className = "trimestre-box";
+      box.innerHTML = `<h3>${escapeHtml(t.trimestre)} — ${escapeHtml(t.unidade_tematica)}</h3>`;
+      filtered.forEach(it => {
+        const checked = selectedItemIds.has(it.id) ? "checked" : "";
+        const badges = (it.habilidades || []).map(c => {
+          const isSc = exclusiveSC.has(c);
+          return `<span class="badge ${isSc ? 'sc' : ''}">${escapeHtml(c)}${isSc ? ' (SC)' : ''}</span>`;
+        }).join("");
+        const row = document.createElement("label");
+        row.className = "item-row";
+        row.style.textTransform = "none";
+        row.style.color = "inherit";
+        row.style.fontWeight = "normal";
+        row.innerHTML = `
+          <input type="checkbox" data-id="${escapeHtml(it.id)}" ${checked} />
+          <div style="flex:1;">
+            <div class="item-title">${escapeHtml(it.conteudo)} ${it.custom ? '<span class="badge custom" style="margin:0 0 0 4px;">Personalizado</span>' : ''}</div>
+            <div class="item-sub"><strong>Objeto:</strong> ${escapeHtml(it.objeto_conhecimento)}</div>
+            <div>${badges}</div>
+          </div>
+          ${it.custom ? `<button type="button" class="btn-del" data-del="${escapeHtml(it.id)}" title="Remover conteúdo personalizado">×</button>` : ''}
+        `;
+        row.querySelector("input").addEventListener("change", e => {
+          if (e.target.checked) selectedItemIds.add(it.id);
+          else selectedItemIds.delete(it.id);
+          habsManualOverride = false;
+          syncHabsFromItems();
+          renderHabilidades();
+          renderMensal();
+        });
+        const delBtn = row.querySelector("[data-del]");
+        if (delBtn) {
+          delBtn.addEventListener("click", ev => {
+            ev.preventDefault();
+            ev.stopPropagation();
+            removeCustomItem(delBtn.dataset.del);
+          });
+        }
+        box.appendChild(row);
+      });
+      container.appendChild(box);
+    });
+
+    if (!container.innerHTML) {
+      container.innerHTML = `<p style="color:var(--muted);font-size:0.9rem;margin-top:12px;">Nenhum conteúdo encontrado para este filtro.</p>`;
+    }
+  }
+
+  function renderHabilidades() {
+    const container = $("listaHabilidades");
+    const list = getHabilidadesList();
+    if (!list.length) return;
+    container.innerHTML = "";
+    list.forEach(h => {
+      const sel = selectedHabCodes.has(h.codigo);
+      const isScOnly = Boolean(h.exclusiva_cbtc_final);
+      const card = document.createElement("div");
+      card.className = "hab-card" + (sel ? " selected" : "");
+      card.innerHTML = `
+        <input type="checkbox" ${sel ? "checked" : ""} style="margin-top:2px;pointer-events:none;" />
+        <div>
+          <strong>${escapeHtml(h.codigo)}</strong> <span style="color:var(--muted);">(Comp. ${h.competencia})</span>
+          ${isScOnly ? '<span class="badge sc" style="margin:0 0 0 4px;">SC/2018 Final</span>' : ''}
+          <div style="margin-top:2px;color:#374151;">${escapeHtml(h.descricao)}</div>
+        </div>
+      `;
+      card.addEventListener("click", () => {
+        habsManualOverride = true;
+        if (selectedHabCodes.has(h.codigo)) selectedHabCodes.delete(h.codigo);
+        else selectedHabCodes.add(h.codigo);
+        renderHabilidades();
+        renderMensal();
+      });
+      container.appendChild(card);
+    });
+    $("contadorHab").textContent = `${selectedHabCodes.size} selecionada${selectedHabCodes.size === 1 ? "" : "s"}`;
+  }
+
+  function getActiveCompetencias() {
+    const base = getActiveBase();
+    if (!base) return [];
+    const compSet = new Set();
+    selectedHabCodes.forEach(code => {
+      const h = getHabByCode(code);
+      if (h) compSet.add(h.competencia);
+    });
+    if (compSet.size === 0) return base.competencias_especificas;
+    return base.competencias_especificas.filter(c => compSet.has(c.numero));
+  }
+
+  function renderMensal() {
+    if (!CONTEUDOS || (!CBTC && !BNCC)) return;
+    const esc = CONTEUDOS.escola;
+    const fonte = getFonte();
+    const map = getAllItemsMap();
+    const selItems = Array.from(selectedItemIds).map(id => map[id]).filter(Boolean);
+    const sortedCodes = Array.from(selectedHabCodes).sort();
+    const comps = getActiveCompetencias();
+
+    const compHtml = comps.map(c => `<p style="margin:0 0 6px;"><strong>${c.numero}.</strong> ${escapeHtml(c.descricao)}</p>`).join("");
+    const habHtml = sortedCodes.length
+      ? sortedCodes.map(code => {
+          const hCbtc = CBTC?.habilidades.find(h => h.codigo === code);
+          const hBncc = BNCC?.habilidades.find(h => h.codigo === code);
+          if (fonte === "bncc") {
+            const h = hBncc || hCbtc;
+            return `<p style="margin:0 0 6px;"><strong>(${escapeHtml(code)})</strong> ${escapeHtml(h.descricao)}${!hBncc ? ' <em>[presente no CBTCem/SC 2021]</em>' : ''}</p>`;
+          }
+          if (fonte === "cbtc") {
+            const h = hCbtc || hBncc;
+            return `<p style="margin:0 0 6px;"><strong>(${escapeHtml(code)})</strong> ${escapeHtml(h.descricao)}</p>`;
+          }
+          // Ambas as fontes
+          if (hCbtc && hBncc && hCbtc.descricao.trim() !== hBncc.descricao.trim()) {
+            return `<div style="margin:0 0 8px;">
+              <div><strong>(${escapeHtml(code)}) [CBTCem/SC 2021]:</strong> ${escapeHtml(hCbtc.descricao)}</div>
+              <div style="font-size:0.82rem;color:#4b5563;margin-top:2px;"><em>[BNCC PDF enviado]: ${escapeHtml(hBncc.descricao)}</em></div>
+            </div>`;
+          }
+          const h = hCbtc || hBncc;
+          const tag = (hCbtc && !hBncc) ? " [CBTCem/SC 2021]" : "";
+          return `<p style="margin:0 0 6px;"><strong>(${escapeHtml(code)})${tag}</strong> ${escapeHtml(h.descricao)}</p>`;
+        }).join("")
+      : `<em style="color:#6b7280;">Nenhuma habilidade selecionada.</em>`;
+
+    const objHtml = selItems.length
+      ? selItems.map(it => `<div style="margin-bottom:4px;">• <strong>${escapeHtml(it.objeto_conhecimento)}:</strong> ${escapeHtml(it.conteudo)}</div>`).join("")
+      : `<em style="color:#6b7280;">Nenhum conteúdo selecionado na aba 1.</em>`;
+
+    $("previewMensal").innerHTML = `
+      <div style="text-align:center;margin-bottom:10px;">
+        <div style="font-weight:700;font-size:1rem;">${escapeHtml(esc.nome)}</div>
+        <div style="font-size:0.8rem;color:#374151;">${escapeHtml(esc.endereco)} • CEP ${escapeHtml(esc.cep)} • Tel.: ${escapeHtml(esc.telefone)}</div>
+        <div style="font-weight:700;font-size:0.95rem;margin-top:6px;">SEQUÊNCIA DIDÁTICA (PLANEJAMENTO MENSAL) — ENSINO MÉDIO</div>
+        <div style="font-size:0.85rem;">Período: ${escapeHtml($("mPeriodo").value)}</div>
+      </div>
+      <table class="doc-table">
+        <tr><th style="width:28%;">Professor</th><td>${escapeHtml($("mProfessor").value)}</td></tr>
+        <tr><th>Área(s) de Conhecimento</th><td>${escapeHtml(esc.area)}</td></tr>
+        <tr><th>Componente(s) curricular(es)</th><td>${escapeHtml(esc.componente)}</td></tr>
+        <tr><th>Série / Turma</th><td>${escapeHtml($("mTurma").value)}</td></tr>
+        <tr><th>Competência(s) específica(s) da área</th><td>${compHtml}</td></tr>
+        <tr><th>Habilidade(s) selecionada(s)</th><td>${habHtml}</td></tr>
+        <tr><th>Objeto(s) de conhecimento em estudo</th><td>${objHtml}</td></tr>
+        <tr><th>Critério(s) de avaliação</th><td>${escapeHtml($("mCriterios").value).replace(/\n/g, "<br>")}</td></tr>
+        <tr><th>Possível caminho metodológico (passo a passo)</th><td>${escapeHtml($("mMetodologia").value).replace(/\n/g, "<br>")}</td></tr>
+        <tr><th>Instrumentos de avaliação</th><td>${escapeHtml($("mInstrumentos").value).replace(/\n/g, "<br>")}</td></tr>
+        <tr><th>Número de aulas necessárias</th><td>${escapeHtml($("mAulas").value)}</td></tr>
+      </table>
+    `;
+  }
+
+  function renderAnual() {
+    if (!CONTEUDOS || (!CBTC && !BNCC)) return;
+    const esc = CONTEUDOS.escola;
+    const base = getActiveBase();
+    const idx = parseInt($("aSeriePreview").value || "0", 10);
+    const serie = CONTEUDOS.series[idx] || CONTEUDOS.series[0];
+
+    const cgHtml = base.competencias_gerais
+      .map(c => `<div style="margin-bottom:3px;"><strong>${c.numero}.</strong> ${escapeHtml(c.descricao)}</div>`)
+      .join("");
+    const ceHtml = base.competencias_especificas
+      .map(c => `<div style="margin-bottom:4px;"><strong>${c.numero}.</strong> ${escapeHtml(c.descricao)}</div>`)
+      .join("");
+
+    const trimestresHtml = serie.trimestres.map(t => {
+      const habSet = new Set();
+      t.itens.forEach(it => (it.habilidades || []).forEach(c => habSet.add(c)));
+      const objetos = t.itens.map(it => `• ${escapeHtml(it.objeto_conhecimento)}`).join("<br>");
+      const conteudos = t.itens.map(it => `• ${escapeHtml(it.conteudo)}`).join("<br>");
+      const habs = Array.from(habSet).sort().map(c => {
+        const h = getHabByCode(c);
+        return h ? `<div style="margin-bottom:5px;"><strong>(${escapeHtml(c)})</strong> ${escapeHtml(h.descricao)}</div>` : c;
+      }).join("");
+      return `
+        <h4 style="margin:14px 0 6px;font-size:0.95rem;color:#154370;">${escapeHtml(t.trimestre)}</h4>
+        <table class="doc-table">
+          <thead>
+            <tr>
+              <th style="width:18%;">Unidade Temática</th>
+              <th style="width:24%;">Objetos de Conhecimento</th>
+              <th style="width:34%;">Habilidades (CBTCem/SC &amp; BNCC)</th>
+              <th style="width:24%;">Conteúdos</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>${escapeHtml(t.unidade_tematica)}</strong></td>
+              <td>${objetos}</td>
+              <td>${habs}</td>
+              <td>${conteudos}</td>
+            </tr>
+          </tbody>
+        </table>
+      `;
+    }).join("");
+
+    $("previewAnual").innerHTML = `
+      <div style="text-align:center;margin-bottom:10px;">
+        <div style="font-size:0.85rem;font-weight:600;">ESTADO DE SANTA CATARINA • SECRETARIA DE ESTADO DA EDUCAÇÃO</div>
+        <div style="font-size:1.05rem;font-weight:700;">${escapeHtml(esc.nome)}</div>
+        <div style="font-size:0.9rem;margin-top:4px;"><strong>Planejamento Anual / ${escapeHtml($("aAno").value)}</strong></div>
+      </div>
+      <table class="doc-table" style="margin-bottom:12px;">
+        <tr>
+          <td><strong>Área do Conhecimento:</strong> ${escapeHtml(esc.area)}</td>
+          <td><strong>Componente Curricular:</strong> ${escapeHtml(esc.componente)}</td>
+        </tr>
+        <tr>
+          <td><strong>Professor(a):</strong> ${escapeHtml($("aProfessor").value)}</td>
+          <td><strong>Série / Eixo:</strong> ${escapeHtml(serie.serie)} (${escapeHtml(serie.eixo)}) • <strong>Carga:</strong> ${escapeHtml($("aCarga").value)}</td>
+        </tr>
+      </table>
+
+      <div style="margin-bottom:10px;">
+        <h4 style="margin:10px 0 4px;font-size:0.92rem;">COMPETÊNCIAS GERAIS DA BNCC (1 a 10)</h4>
+        <div style="font-size:0.82rem;">${cgHtml}</div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <h4 style="margin:10px 0 4px;font-size:0.92rem;">COMPETÊNCIAS ESPECÍFICAS DA ÁREA DE CIÊNCIAS DA NATUREZA E SUAS TECNOLOGIAS</h4>
+        <div style="font-size:0.84rem;">${ceHtml}</div>
+      </div>
+
+      <div style="margin-bottom:10px;">
+        <h4 style="margin:10px 0 4px;font-size:0.92rem;">PRESSUPOSTOS TEÓRICO-METODOLÓGICOS</h4>
+        <div style="font-size:0.84rem;">${escapeHtml($("aMetodologia").value).replace(/\n/g, "<br>")}</div>
+      </div>
+
+      <h4 style="margin:14px 0 4px;font-size:0.95rem;">ORGANIZAÇÃO CURRICULAR DA ÁREA</h4>
+      ${trimestresHtml}
+
+      <div style="margin-top:14px;font-size:0.84rem;">
+        <h4 style="margin:10px 0 4px;font-size:0.92rem;">AVALIAÇÃO E RECUPERAÇÃO PARALELA</h4>
+        <p style="margin:0 0 6px;">Conforme o Currículo Base do Ensino Médio do Território Catarinense (2021), a avaliação da aprendizagem constitui-se como instrumento diagnóstico e formativo, contínuo e processual. Nesta disciplina, adota-se o <strong>alinhamento total à Trilha Base</strong>: todas as avaliações formais (provas e atividades avaliativas) cobram estritamente os conteúdos e o nível da Trilha Base, cujos slides, exemplos resolvidos e exercícios permanecem disponíveis no link digital da turma desde o dia da aula. A Trilha de Aprofundamento, de acesso aberto e adesão voluntária, não gera bônus obrigatório nem penalização a quem opta pela Trilha Base.</p>
+        <p style="margin:0 0 6px;">Os instrumentos avaliativos incluem: provas formais alinhadas à Trilha Base, listas de exercícios, atividades colaborativas/experimentais e registro contínuo de vistos no diário/planilha.</p>
+        <p style="margin:0 0 8px;">A recuperação paralela é desenvolvida de forma contínua ao longo do processo educativo, retomando conteúdos e habilidades não consolidadas da Trilha Base e respeitando os diferentes tempos e ritmos de aprendizagem dos estudantes.</p>
+        <h4 style="margin:10px 0 4px;font-size:0.92rem;">REFERÊNCIAS</h4>
+        <ul style="margin:0;padding-left:18px;">
+          <li>BRASIL. Ministério da Educação. <em>Base Nacional Comum Curricular</em>. Brasília, 2018.</li>
+          <li>SANTA CATARINA. Secretaria de Estado da Educação. <em>Currículo Base do Ensino Médio do Território Catarinense: Caderno 2 – Formação Geral Básica</em>. Florianópolis: SED/SC, 2021.</li>
+          <li>USBERCO, João. <em>Identidade Saraiva: Química — Ciências da Natureza e suas Tecnologias</em>. Volume único. São Paulo: Saraiva, 2024.</li>
+        </ul>
+      </div>
+    `;
+  }
+
+  function renderAll() {
+    renderConteudos();
+    renderHabilidades();
+    renderMensal();
+    renderAnual();
+  }
+
+  async function copyRichHtml(elementId) {
+    const el = $(elementId);
+    const html = el.innerHTML;
+    const text = el.innerText;
+    try {
+      if (navigator.clipboard && window.ClipboardItem) {
+        const item = new ClipboardItem({
+          "text/html": new Blob([html], { type: "text/html" }),
+          "text/plain": new Blob([text], { type: "text/plain" })
+        });
+        await navigator.clipboard.write([item]);
+      } else {
+        await navigator.clipboard.writeText(text);
+      }
+      showToast("Tabela copiada! Cole no Word ou Google Docs.");
+    } catch {
+      await navigator.clipboard.writeText(text);
+      showToast("Copiado como texto simples.");
+    }
+  }
+
+  async function copyPlainText(elementId) {
+    await navigator.clipboard.writeText($(elementId).innerText);
+    showToast("Texto simples copiado!");
+  }
+
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".tab-panel").forEach(p => p.classList.add("hidden"));
+      btn.classList.add("active");
+      $("tab-" + btn.dataset.tab).classList.remove("hidden");
+    });
+  });
+
+  $("selFonte").addEventListener("change", () => {
+    renderHabilidades();
+    renderMensal();
+    renderAnual();
+  });
+
+  $("selSerie").addEventListener("change", () => {
+    const s = getCurrentSerie();
+    if (s) $("mTurma").value = s.serie;
+    $("aSeriePreview").value = $("selSerie").value;
+    renderConteudos();
+    renderMensal();
+    renderAnual();
+  });
+  $("aSeriePreview").addEventListener("change", renderAnual);
+  $("selTrimestre").addEventListener("change", renderConteudos);
+  $("buscaConteudo").addEventListener("input", renderConteudos);
+
+  $("btnMarcarTodos").addEventListener("click", () => {
+    document.querySelectorAll('#listaConteudos input[type="checkbox"]').forEach(chk => {
+      selectedItemIds.add(chk.dataset.id);
+      chk.checked = true;
+    });
+    habsManualOverride = false;
+    syncHabsFromItems();
+    renderHabilidades();
+    renderMensal();
+  });
+
+  $("btnLimparSelecao").addEventListener("click", () => {
+    selectedItemIds.clear();
+    selectedHabCodes.clear();
+    habsManualOverride = false;
+    renderAll();
+  });
+
+  $("btnIrMensal").addEventListener("click", () => {
+    document.querySelector('.tab-btn[data-tab="mensal"]').click();
+  });
+
+  ["mPeriodo", "mTurma", "mAulas", "mProfessor", "mCriterios", "mMetodologia", "mInstrumentos"].forEach(id => {
+    $(id).addEventListener("input", renderMensal);
+  });
+  ["aAno", "aCarga", "aProfessor", "aMetodologia"].forEach(id => {
+    $(id).addEventListener("input", renderAnual);
+  });
+
+  $("btnCopiarMensalHtml").addEventListener("click", () => copyRichHtml("previewMensal"));
+  $("btnCopiarMensalTxt").addEventListener("click", () => copyPlainText("previewMensal"));
+  $("btnCopiarAnualHtml").addEventListener("click", () => copyRichHtml("previewAnual"));
+  $("btnCopiarAnualTxt").addEventListener("click", () => copyPlainText("previewAnual"));
+
+  $("cObjeto").addEventListener("input", updateSugestaoPreview);
+  $("cConteudo").addEventListener("input", updateSugestaoPreview);
+  $("btnAddCustom").addEventListener("click", addCustomItem);
+  $("btnExportJson").addEventListener("click", exportUpdatedJson);
+
+  setupLocalFileInputs();
+  loadData();
+</script>
+</body>
+</html>
